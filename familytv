@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Family TV launcher.   ./familytv start [--port 5230]   ·   ./familytv add … · status · reset-pin
+set -euo pipefail
+cd "$(dirname "$0")"
+if [ "${1:-}" = "start" ]; then
+  shift
+  exec node server.js "$@"
+fi
+exec node cli.js "$@"

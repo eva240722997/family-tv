@@ -1,0 +1,34 @@
+name: FamilyTV
+options:
+  bundleIdPrefix: home.familytv
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    # Set to your Apple team once Xcode is signed in (Xcode → Settings → Accounts), or pass DEVELOPMENT_TEAM=… to xcodebuild.
+    DEVELOPMENT_TEAM: ""
+targets:
+  FamilyTV:
+    type: application
+    platform: iOS
+    sources: [FamilyTV]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: home.familytv.ios
+        PRODUCT_NAME: Family TV
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Family TV
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Family TV plays the videos kept on the Mac at home, so it looks for that Mac on your home network."
+        INFOPLIST_FILE: FamilyTV/Info.plist

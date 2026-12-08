@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Family TV · Grown-ups</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="btn" href="/">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.600 4.300a1.400 1.400 0 0 1 0 2L6.900 10.500H20a1.500 1.500 0 0 1 0 3H6.900l3.700 4.200a1.400 1.400 0 1 1-2.100 1.900l-5.900-6.600a1.500 1.500 0 0 1 0-2l5.900-6.600a1.400 1.400 0 0 1 2.100-.1z"/></svg>
+      Family TV
+    </a>
+    <span class="grow"></span>
+    <button class="btn" id="lock" type="button" hidden>Lock</button>
+  </header>
+
+  <section class="panel gate" id="gate" hidden>
+    <h2 id="gate-title"></h2>
+    <p class="note" id="gate-note"></p>
+    <form id="gate-form" class="field">
+      <input class="input" id="gate-pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" minlength="4" maxlength="12" aria-labelledby="gate-title" required>
+      <button class="btn primary" id="gate-go" type="submit"></button>
+    </form>
+    <div class="msg bad" id="gate-msg" hidden></div>
+  </section>
+
+  <main id="main" class="wrap" hidden>
+    <section class="panel" id="add">
+      <h2>Add from YouTube</h2>
+      <label class="field">
+        <span>Links, one per line</span>
+        <textarea class="input" id="add-text" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…&#10;https://www.youtube.com/playlist?list=…"></textarea>
+      </label>
+      <div class="field">
+        <span id="add-shelf-label">Put them on this shelf</span>
+        <div class="line">
+          <select class="input" id="add-shelf" aria-labelledby="add-shelf-label"></select>
+          <input class="input" id="add-newshelf" type="text" maxlength="60" placeholder="Name of the new shelf" aria-label="Name of the new shelf" hidden>
+        </div>
+      </div>
+      <div class="field" role="radiogroup" aria-labelledby="add-mode-label">
+        <span id="add-mode-label">How they play</span>
+        <label class="choice">
+          <input type="radio" name="mode" value="copy">
+          <span><b>Keep a copy on this Mac</b><small>Saved once, then played from this Mac: no ads on any device, nothing of YouTube on screen, and it works without internet. Uses disk space.</small></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="mode" value="stream">
+          <span><b>Stream from YouTube</b><small>Nothing is saved. It plays in YouTube's own player with its buttons covered. Ads can still appear on a device that is not signed in to YouTube Premium (usual on iPads and iPhones), the maker's end cards stay visible, and some videos refuse to play this way.</small></span>
+        </label>
+      </div>
+      <div class="line"><button class="btn primary" id="add-go" type="button">Add</button></div>
+      <div class="msg" id="add-msg" hidden></div>
+    </section>
+
+    <section class="panel">
+      <div class="line">
+        <h2 class="grow">Library</h2>
+        <button class="btn primary" id="lib-pull" type="button">Get latest videos</button>
+        <button class="btn" id="shelf-new" type="button">New shelf</button>
+      </div>
+      <p class="note" id="lib-sum"></p>
+      <p class="note">"Follow" under a shelf ties it to a YouTube channel. "Get latest videos" then adds up to 5 of the newest videos you don't have yet from each followed channel, first on its shelf. Press it again for more. A video you remove stays away. The hourly check in Settings only adds what a channel has uploaded since the newest video you have. "Hide shelf" and "Hide …" take a whole shelf or a whole channel off the family page without removing anything; press them again to bring it back.</p>
+      <p class="note" id="lib-last"></p>
+      <div class="msg bad" id="lib-msg" hidden></div>
+      <div id="library" class="rows"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Videos on this Mac</h2>
+      <p class="note">Every video in these folders shows up in the library by itself, a minute or so after you put it there. A folder inside a folder becomes its own shelf.</p>
+      <div id="folders" class="rows"></div>
+      <div class="line">
+        <input class="input" id="folder-path" type="text" placeholder="~/Movies/Kids" aria-label="Folder to add" spellcheck="false" autocapitalize="off">
+        <button class="btn" id="folder-add" type="button">Add folder</button>
+        <button class="btn" id="folder-scan" type="button">Look again now</button>
+      </div>
+      <div class="msg bad" id="folder-msg" hidden></div>
+    </section>
+
+    <section class="panel">
+      <h2>Settings</h2>
+      <label class="field"><span>Name on the family page</span><input class="input" id="set-name" type="text" maxlength="40"></label>
+      <label class="field">
+        <span>Picture quality of saved copies</span>
+        <select class="input" id="set-quality">
+          <option value="480">480p: smallest files</option>
+          <option value="720">720p: good on phones and tablets</option>
+          <option value="1080">1080p: sharp on a big screen</option>
+          <option value="2160">4K where there is one: very large files</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="set-autoplay"><span>When a video ends, start the next one on its shelf</span></label>
+      <label class="check"><input type="checkbox" id="set-lockpin"><span>Ask for the PIN to unlock a locked screen</span></label>
+      <p class="note">"Lock screen" under a playing video fills the screen with it and switches off every tap and key, so little hands can't stop it or wander off. Off: holding the unlock button for two seconds opens it again. On: only the PIN does.</p>
+      <label class="check"><input type="checkbox" id="set-pull"><span>Get new uploads from the followed channels by itself, every hour</span></label>
+      <label class="check"><input type="checkbox" id="set-open"><span>Let every device at home search and play all of YouTube, without the PIN</span></label>
+      <p class="note">Off: the search bar finds only your videos, except on a device you have unlocked with the PIN, where it also searches YouTube and can add what it finds. Press Lock when you hand that device back.</p>
+      <label class="field">
+        <span>Use my YouTube sign-in</span>
+        <select class="input" id="set-cookies">
+          <option value="">No (works for nearly every public video)</option>
+          <option value="chrome">From Chrome on this Mac</option>
+          <option value="safari">From Safari on this Mac</option>
+          <option value="firefox">From Firefox on this Mac</option>
+          <option value="brave">From Brave on this Mac</option>
+          <option value="edge">From Edge on this Mac</option>
+        </select>
+      </label>
+      <p class="note">Only private, age-restricted or members-only videos and your own private playlists need it. The Mac may ask for permission the first time. Saved copies never have ads either way.</p>
+      <div class="line">
+        <span class="note grow" id="set-tool"></span>
+        <button class="btn" id="set-update" type="button">Update downloader</button>
+      </div>
+      <div class="line"><button class="btn" id="set-pin" type="button">Change the PIN</button></div>
+      <div class="msg" id="set-msg" hidden></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="ask">
+  <form method="dialog">
+    <h2 id="ask-title"></h2>
+    <p class="note" id="ask-note" hidden></p>
+    <input class="input" id="ask-input" autocomplete="off" aria-labelledby="ask-title" hidden>
+    <div class="line">
+      <button class="btn" id="ask-cancel" type="button">Cancel</button>
+      <button class="btn primary" id="ask-ok" value="ok" type="submit">OK</button>
+    </div>
+  </form>
+</dialog>
+<script src="/manage.js" defer></script>
+</body>
+</html>

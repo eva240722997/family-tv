@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Family TV">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Family TV</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="mast">
+  <button class="round" id="menu" type="button" aria-label="Menu" aria-controls="guide">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 5h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 5h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"/></svg>
+  </button>
+  <a class="logo" href="/" id="logo" aria-label="Home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="8" width="26" height="18" rx="5" fill="currentColor"/><path d="M13.500 12.800v8.400l7-4.200z" fill="var(--accent)"/><path d="M9 29h14" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+    <span id="brand-name">Family TV</span>
+  </a>
+  <form class="search" id="search" role="search">
+    <input id="q" type="search" placeholder="Search" aria-label="Search these videos" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button type="submit" aria-label="Search">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 0 1 5.960 12.050l4.250 4.240a1 1 0 0 1-1.420 1.420l-4.240-4.250A7.500 7.500 0 1 1 10.500 3zm0 2a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11z"/></svg>
+    </button>
+  </form>
+  <button class="pull" id="pull" type="button" title="Get the newest videos from the channels you follow" hidden>
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 0 1 7.750 6h-2.100A6 6 0 0 0 7.760 7.760L10 10H4V4l2.340 2.340A7.970 7.970 0 0 1 12 4zm0 16a8 8 0 0 1-7.750-6h2.100a6 6 0 0 0 9.890 2.240L14 14h6v6l-2.340-2.340A7.970 7.970 0 0 1 12 20z"/></svg>
+    <span>Get latest</span>
+  </button>
+  <a class="round" href="/manage" id="lock" aria-label="Grown-ups" title="Grown-ups">
+    <svg class="ic" id="lock-shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm6 9H6v9h12zm-6 2.500a1.500 1.500 0 0 1 1 2.620V18h-2v-1.880a1.500 1.500 0 0 1 1-2.620zM12 4a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3z"/></svg>
+    <svg class="ic" id="lock-open" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M17 1.500a5 5 0 0 1 5 5 1 1 0 0 1-2 0 3 3 0 0 0-6 0V9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h8V6.500a5 5 0 0 1 5-5zM16 11H4v9h12zm-6 2.500a1.500 1.500 0 0 1 1 2.620V18H9v-1.880a1.500 1.500 0 0 1 1-2.620z"/></svg>
+  </a>
+</header>
+
+<nav class="guide" id="guide" aria-label="Menu">
+  <a class="g-item" id="g-home" href="/">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200l8.500 7.300a1 1 0 0 1-.650 1.760H19V20a1 1 0 0 1-1 1h-4v-6h-4v6H6a1 1 0 0 1-1-1v-7.740h-.850a1 1 0 0 1-.650-1.760z"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="g-item" id="g-history" href="#history">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 1 1-8.940 10.050 1 1 0 0 1 1.990-.240A7 7 0 1 0 8.050 6.700l1.660 1.660A.500.500 0 0 1 9.350 9.200H4.500a.500.500 0 0 1-.500-.500V3.850a.500.500 0 0 1 .850-.350L6.630 5.280A8.970 8.970 0 0 1 13 3zm0 4a1 1 0 0 1 1 1v3.590l2.700 2.700a1 1 0 0 1-1.410 1.420l-3-3A1 1 0 0 1 12 12V8a1 1 0 0 1 1-1z"/></svg>
+    <span>History</span>
+  </a>
+  <div class="g-sep"></div>
+  <div class="g-head">Shelves</div>
+  <div id="g-shelves"></div>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="history" id="historyview" hidden>
+  <div class="h-top">
+    <h1>Watch history</h1>
+    <button class="btn" id="h-clear" type="button" hidden>Clear all watch history</button>
+  </div>
+  <div id="h-list"></div>
+</div>
+
+<div id="home">
+  <nav class="chips" id="chips" aria-label="Shelves" hidden></nav>
+  <main class="feed" id="feed"></main>
+</div>
+
+<div class="watch" id="watch" hidden>
+  <div class="primary">
+    <div class="player" id="player">
+      <div class="screen">
+        <video id="vid" playsinline controls preload="metadata"></video>
+        <div class="yt" id="yt" hidden>
+          <div class="yt-frame" id="yt-frame"></div>
+          <div class="yt-shield" id="yt-shield"></div>
+          <div class="yt-hint" id="yt-hint" hidden><span>Tap the play button</span></div>
+          <div class="yt-curtain" id="yt-curtain"></div>
+        </div>
+        <button class="bigplay" id="p-play" type="button" aria-label="Play" hidden>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.600v14.800a1 1 0 0 0 1.500.9l12.300-7.400a1 1 0 0 0 0-1.800L8.500 3.700A1 1 0 0 0 7 4.600z"/></svg>
+        </button>
+        <div class="p-end" id="p-end" hidden></div>
+        <div class="p-note" id="p-note" hidden><p id="p-note-text"></p></div>
+      </div>
+      <div class="yt-bar" id="yt-bar" hidden>
+        <button id="yt-play" type="button" aria-label="Play or pause"></button>
+        <span class="time" id="yt-now">0:00</span>
+        <input type="range" id="yt-seek" min="0" max="1000" value="0" step="1" aria-label="Where in the video">
+        <span class="time" id="yt-len">0:00</span>
+        <button id="yt-mute" type="button" aria-label="Sound on or off"></button>
+        <button id="yt-cast" type="button" aria-label="Play on a TV" title="Play on a TV"></button>
+        <button id="yt-lock" type="button" aria-label="Lock screen" title="Lock screen"></button>
+        <button id="yt-full" type="button" aria-label="Full screen"></button>
+      </div>
+      <div class="lockpane" id="lockpane" role="group" aria-label="The screen is locked" hidden>
+        <div class="lk-pill" id="lk-pill" hidden>
+          <button class="lk-btn" id="lk-open" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm6 9H6v9h12zm-6 2.500a1.500 1.500 0 0 1 1 2.620V18h-2v-1.880a1.500 1.500 0 0 1 1-2.620zM12 4a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3z"/></svg>
+            <span id="lk-text">Hold to unlock</span>
+          </button>
+          <span class="lk-cap" id="lk-cap" hidden>Screen locked. Tap the screen to see this button again.</span>
+        </div>
+        <div class="lk-pad" id="lk-pad" hidden>
+          <h2>Type the grown-ups' PIN</h2>
+          <div class="lk-dots" id="lk-dots" role="status"></div>
+          <div class="lk-msg" id="lk-msg" role="alert"></div>
+          <div class="lk-keys" id="lk-keys"></div>
+          <button class="ebtn" id="lk-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <h1 class="w-title" id="p-title"></h1>
+    <div class="w-row">
+      <div class="w-owner" id="p-owner"></div>
+      <button class="btn" id="castbtn" type="button" aria-label="Play on a TV" title="Play this video on a TV at home">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7v-2h6V7H4v2.500H2V6a1 1 0 0 1 1-1zM2 17a2 2 0 0 1 2 2H2zm0-3.500a5.500 5.500 0 0 1 5.500 5.500h-2A3.500 3.500 0 0 0 2 15.500zm0-3.500a9 9 0 0 1 9 9H9a7 7 0 0 0-7-7z"/></svg>
+        <span>Cast</span>
+      </button>
+      <button class="btn" id="lockscreen" type="button" aria-label="Lock screen" title="Fill the screen with this video and switch off taps and keys">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm6 9H6v9h12zm-6 2.500a1.500 1.500 0 0 1 1 2.620V18h-2v-1.880a1.500 1.500 0 0 1 1-2.620zM12 4a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3z"/></svg>
+        <span>Lock screen</span>
+      </button>
+    </div>
+    <div class="w-acts" id="p-acts" hidden></div>
+  </div>
+  <aside class="secondary">
+    <h2 id="next-head">Up next</h2>
+    <div id="next"></div>
+  </aside>
+</div>
+<div class="castbar" id="castbar" hidden>
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7v-2h6V7H4v2.500H2V6a1 1 0 0 1 1-1zM2 17a2 2 0 0 1 2 2H2zm0-3.500a5.500 5.500 0 0 1 5.500 5.500h-2A3.500 3.500 0 0 0 2 15.500zm0-3.500a9 9 0 0 1 9 9H9a7 7 0 0 0-7-7z"/></svg>
+  <div class="what"><b id="cb-where"></b><small id="cb-title"></small></div>
+  <button class="btn" id="cb-pause" type="button">Pause</button>
+  <button class="btn" id="cb-stop" type="button">Stop</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="castbox">
+  <form method="dialog">
+    <h2>Play on a TV</h2>
+    <p class="note" id="cast-title"></p>
+    <div id="cast-list"></div>
+    <div class="msg bad" id="cast-msg" hidden></div>
+    <div class="line">
+      <button class="btn" id="cast-again" type="button">Look again</button>
+      <button class="btn" id="cast-close" type="button">Close</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="addbox">
+  <form id="add-form">
+    <h2>Add to a shelf</h2>
+    <p class="note" id="add-title"></p>
+    <select class="input" id="add-shelf" aria-label="Shelf"></select>
+    <input class="input" id="add-new" type="text" maxlength="60" placeholder="Name of the new shelf" aria-label="Name of the new shelf" hidden>
+    <p class="note" id="add-how"></p>
+    <div class="msg bad" id="add-msg" hidden></div>
+    <div class="line">
+      <button class="btn" id="add-cancel" type="button">Cancel</button>
+      <button class="btn primary" id="add-ok" type="submit">Add</button>
+    </div>
+  </form>
+</dialog>
+<script src="/app.js" defer></script>
+<script src="/tv.js" defer></script>
+</body>
+</html>

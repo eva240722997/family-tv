@@ -1,0 +1,7 @@
+.venv/
+data/
+media/
+videos/
+node_modules/
+.DS_Store
+*.log
