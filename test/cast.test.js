@@ -81,10 +81,10 @@ before(async () => {
 after(() => { server.close(); fs.rmSync(TMP, { recursive: true, force: true }); });
 
 test('a saved video is sent to the TV\'s player, then paused, resumed and stopped', async () => {
-  await playFile(tv, { url: 'http://10.0.0.190:15230/media/l-abc', type: 'video/mp4', title: 'Beach day', thumb: 'http://10.0.0.190:15230/thumb/l-abc', at: 42.7 });
+  await playFile(tv, { url: 'http://192.168.1.20:15230/media/l-abc', type: 'video/mp4', title: 'Beach day', thumb: 'http://192.168.1.20:15230/thumb/l-abc', at: 42.7 });
   assert.equal(seen.loads.length, 1);
   const load = seen.loads[0];
-  assert.equal(load.media.contentId, 'http://10.0.0.190:15230/media/l-abc');
+  assert.equal(load.media.contentId, 'http://192.168.1.20:15230/media/l-abc');
   assert.equal(load.media.contentType, 'video/mp4');
   assert.equal(load.media.metadata.title, 'Beach day');
   assert.equal(load.currentTime, 42);
@@ -100,9 +100,9 @@ test('a saved video is sent to the TV\'s player, then paused, resumed and stoppe
 
 test('a TV that refuses, or is not there, gives a message a person can read', async () => {
   seen.refuse = true;
-  await assert.rejects(playFile(tv, { url: 'http://10.0.0.190:15230/media/l-abc', type: 'video/mp4', title: 'x' }), e => e instanceof CastError && /could not open its video player/.test(e.message));
+  await assert.rejects(playFile(tv, { url: 'http://192.168.1.20:15230/media/l-abc', type: 'video/mp4', title: 'x' }), e => e instanceof CastError && /could not open its video player/.test(e.message));
   seen.refuse = false;
   const off = { ...tv, id: 'off', name: 'Bedroom TV', castPort: 1 };
-  await assert.rejects(playFile(off, { url: 'http://10.0.0.190:15230/media/l-abc', type: 'video/mp4', title: 'x' }), e => e instanceof CastError && /Bedroom TV did not answer/.test(e.message));
+  await assert.rejects(playFile(off, { url: 'http://192.168.1.20:15230/media/l-abc', type: 'video/mp4', title: 'x' }), e => e instanceof CastError && /Bedroom TV did not answer/.test(e.message));
   await assert.rejects(playFile({ ...tv, id: 'dial-only', castPort: 0 }, { url: 'u', type: 'video/mp4', title: 'x' }), CastError);
 });

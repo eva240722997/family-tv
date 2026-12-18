@@ -65,7 +65,7 @@ test('isHomeAddress lets in this Mac and the home network only', () => {
 });
 
 test('hostAllowed takes home names and refuses public ones', () => {
-  for (const host of ['localhost:5230', '127.0.0.1:5230', '10.0.0.5:15230', 'home.local:15230', 'Xins-Mac.local', '[::1]:5230', '[fe80::1%25en0]:5230']) {
+  for (const host of ['localhost:5230', '127.0.0.1:5230', '10.0.0.5:15230', 'home.local:15230', 'Study-Mac.local', '[::1]:5230', '[fe80::1%25en0]:5230']) {
     assert.equal(hostAllowed(host), true, host);
   }
   for (const host of ['evil.example', 'evil.example:5230', 'localhost.evil.example', 'home.local.evil.example:80', '', undefined, '10.0.0.5.evil.example']) {
